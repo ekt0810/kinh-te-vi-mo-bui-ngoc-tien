@@ -31,7 +31,7 @@ function showScore() {
   const written = problems.reduce((total,p,i) => total + p.steps.reduce((sum,[points],j)=>sum+(state.marks[i+'-'+j] ? points : 0),0),0);
   const score = right*2/questions.length + written;
   const result = document.querySelector('#score');
-  result.replaceChildren(element('p',format.format(score)+'/10 · '+(score>6?'Đã vượt mục tiêu 6 điểm':score===6?'Đạt 6 điểm, cần thêm để vượt mục tiêu':'Đang dưới mục tiêu 6 điểm'),'summary'),
+  result.replaceChildren(element('p',format.format(score)+'/10 · '+(score>6?'Đã vượt mục tiêu 6 điểm':score===6?'Đạt 6 điểm, hoàn thành mục tiêu':'Đang dưới mục tiêu 6 điểm'),'summary'),
     element('p','Trắc nghiệm đúng '+right+'/'+questions.length+' ('+format.format(right*2/questions.length)+'/2 điểm). Tự luận tự chấm '+format.format(written)+'/8 điểm.'),
     element('p','Điểm tự luận cập nhật khi Tiên đánh dấu từng bước làm đúng ở bên dưới.'));
   document.querySelector('#last-result').textContent='Bài luyện hiện tại đạt '+format.format(score)+'/10, gồm cả điểm tự luận Tiên tự đối chiếu.';
