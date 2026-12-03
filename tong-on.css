@@ -1,0 +1,12 @@
+.recap { max-width: 960px; padding: 32px 0; }
+.recap h1 { font-size: clamp(2.15rem, 4.8vw, 3.7rem); }
+.recap > p:not(.kicker) { max-width: 68ch; }
+.watch { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 44px); margin: 22px 0; }
+.watch video { width: 100%; height: auto; display: block; aspect-ratio: 3/4; border-radius: 12px; background: var(--forest); }
+.timestamps h2 { font-size: 1.6rem; }
+.timestamps ol { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 5px; }
+.timestamps li a { display: grid; grid-template-columns: 3rem 1fr; align-items: center; padding: 9px 10px; border: 1px solid var(--rule); border-radius: 7px; text-decoration: none; background: white; font-weight: 650; }
+.timestamps time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.timestamps [aria-current="time"] { background: #e4efe7; border-color: #347461; }
+.recap .tools { margin-top: 20px; }
+@media(max-width: 650px) { .watch { grid-template-columns: 1fr; } .watch video { max-width: 430px; margin-inline: auto; } }
