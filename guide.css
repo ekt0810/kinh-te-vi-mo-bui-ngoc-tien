@@ -1,0 +1,22 @@
+.workbook { width: min(790px, calc(100% - 36px)); margin: 36px auto 0; }
+.workbook h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(2.4rem, 6vw, 4rem); }
+.day-nav { display: flex; justify-content: start; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+.day-nav a { border: 1px solid var(--rule); border-radius: 6px; background: white; padding: 5px 12px; text-decoration: none; }
+.day-nav a:hover { border-color: var(--ink); }
+.workbook section { padding: 30px 0 18px; border-top: 1px solid var(--rule); }
+.workbook h2 { margin: 4px 0 12px; }
+.workbook h3 { margin-bottom: 4px; }
+.derive { padding-left: 1.6rem; }
+.derive li { padding: 0 0 7px 5px; }
+.workbook details { margin: 10px 0; }
+.workbook summary { cursor: pointer; font-weight: 600; }
+.workbook footer { padding: 24px 0 34px; border-top: 1px solid var(--rule); }
+.practice { margin: 16px 0; padding: 16px 18px; background: #eaf2e9; border-radius: 8px; }
+.practice fieldset { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.practice label { display: grid; gap: 4px; font-size: .95rem; }
+.practice input { max-width: 9rem; width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #71877c; font: inherit; color: var(--ink); }
+.practice input[aria-invalid="true"] { border: 2px solid #974e20; }
+.feedback { font-weight: 600; margin: 10px 0 0; }
+.feedback:empty { margin: 0; }
+@media (max-width: 480px) { .workbook { margin-top: 22px; } .practice fieldset { flex-direction: column; } }
+@media print { .top nav, .day-nav, .practice { display: none; } .workbook { width: 100%; margin: 0; } }
