@@ -1,6 +1,8 @@
 const key = 'microeconomics.week.v1';
 const checks = [...document.querySelectorAll('#lo-trinh [data-day]')];
 const status = document.querySelector('#week-progress');
+const topics = ['Tìm giá cân bằng', 'Tách hai giá sau thuế', 'Tính chi phí và lãi, lỗ',
+  'Chọn giỏ hàng', 'Tìm giá độc quyền', 'Thi thử trong 90 phút', 'Sửa hai lỗi mất điểm'];
 let stored = [];
 let canSave = true;
 try {
@@ -15,6 +17,15 @@ function showProgress() {
   status.textContent = `Đã hoàn thành ${count}/${checks.length} ngày.` +
     (canSave ? ' Tiến độ lưu trên trình duyệt này.' : ' Tiến độ được giữ trong lần mở trang này.');
   status.hidden = false;
+  const next = checks.find(check => !check.checked);
+  const day = Number(next?.dataset.day);
+  const link = document.querySelector('#resume-link');
+  document.querySelector('#resume-count').textContent = count + '/7 ngày';
+  document.querySelector('#resume-progress').value = count;
+  document.querySelector('#resume-label').textContent = next ? 'Buổi học tiếp theo' : 'Hoàn thành lộ trình';
+  document.querySelector('#resume-title').textContent = next ? 'Ngày ' + day + ' · ' + topics[day - 1] : 'Tiên đã học đủ 7 ngày';
+  link.href = next ? 'huong-dan-hoc.html#ngay-' + day : '#thi-thu';
+  link.textContent = next ? (count ? 'Học tiếp ngày ' : 'Bắt đầu ngày ') + day + ' →' : 'Xem lại đề thi thử →';
 }
 
 for (const check of checks) {
@@ -31,3 +42,13 @@ for (const check of checks) {
   });
 }
 showProgress();
+
+function openCompletionBox() {
+  if (!/^#hoan-thanh-[1-7]$/.test(location.hash)) return;
+  const label = document.querySelector(location.hash);
+  label.closest('.day').open = true;
+  label.scrollIntoView();
+}
+
+window.addEventListener('hashchange', openCompletionBox);
+openCompletionBox();
