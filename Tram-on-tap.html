@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trạm công thức Kinh tế vi mô</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--panel:#0e2036;--line:#233a55;--text:#f8fafc;--muted:#9fb0c5;--cyan:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#f43f5e}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,#123354 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 Arial,sans-serif}
+    button,input{font:inherit}.app{max-width:1180px;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em}.top h1{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:7px 0}.top p{color:var(--muted);margin:0}.score{min-width:180px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:#0a192c}.score strong{font-size:26px;color:var(--green)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 16px;border-radius:999px;cursor:pointer}.tab.active{color:#07111f;background:var(--cyan);border-color:var(--cyan);font-weight:800}.panel{display:none}.panel.active{display:block}
+    .flash-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}.card{min-height:360px;border:1px solid #2c4868;border-radius:24px;background:linear-gradient(145deg,#102943,#0a192c);padding:34px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;box-shadow:0 22px 60px #0005}.card .count{position:absolute}.card h2{font-size:clamp(24px,4vw,42px);margin:0 0 22px}.formula{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--cyan);padding:18px;border-radius:16px;background:#06101d;border:1px solid var(--line)}.explain{display:none;color:#d7e2ef;font-size:19px;margin-top:20px}.card.revealed .explain{display:block}.hint{color:var(--muted);font-size:13px;margin-top:20px}
+    .side{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:20px}.side h3{margin-top:0}.actions{display:grid;gap:10px}.actions button,.primary{border:0;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:800}.known{background:var(--green);color:#04150a}.again{background:var(--amber);color:#1c1202}.neutral{background:#1a334f;color:var(--text)}.progress{height:10px;background:#06101d;border-radius:999px;overflow:hidden;margin:18px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.check{display:flex;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.check input{width:20px;height:20px;accent-color:var(--green)}.check small{display:block;color:var(--muted);margin-top:4px}.timer{display:grid;place-items:center;min-height:360px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}.clock{font-size:clamp(60px,12vw,128px);font-weight:900;letter-spacing:-.06em}.timer-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.timer-controls button{border:1px solid var(--line);border-radius:12px;background:#17324f;color:var(--text);padding:12px 18px;cursor:pointer}.timer-controls .primary{background:var(--cyan);color:#07111f}
+    .mistake{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.mistake label{font-size:13px;color:var(--muted)}textarea{width:100%;min-height:170px;margin-top:6px;background:#07111f;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;resize:vertical}.note{margin-top:14px;color:var(--muted)}
+    @media(max-width:800px){.top{display:block}.score{margin-top:14px}.flash-layout,.grid,.mistake{grid-template-columns:1fr}.app{padding:18px}.card{min-height:320px;padding:22px}}
+    .card:not(.revealed) .formula{display:none}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div><div class="eyebrow">ÔN CHỦ ĐỘNG · KHÔNG CHỈ ĐỌC LẠI</div><h1>Trạm công thức & kế hoạch ôn thi</h1><p>Lật thẻ, tự đánh giá, bấm giờ và ghi lại lỗi sai theo cấu trúc.</p></div><div class="score">Đã chắc<br><strong id="knownCount">0/12</strong><div class="progress"><span id="progress"></span></div></div></header>
+  <nav class="tabs" aria-label="Chế độ ôn tập"><button class="tab active" data-panel="flash">Thẻ công thức</button><button class="tab" data-panel="plan">Checklist</button><button class="tab" data-panel="timer">Bấm giờ</button><button class="tab" data-panel="mistakes">Sổ lỗi</button></nav>
+  <section class="panel active" id="flash"><div class="flash-layout"><article class="card" id="card" tabindex="0" role="button" aria-label="Lật thẻ để xem giải thích"><h2 id="cardTitle"></h2><div class="formula" id="cardFormula"></div><p class="explain" id="cardExplain"></p><div class="hint">Nhấn vào thẻ hoặc phím Space để hiện/ẩn giải thích</div></article><aside class="side"><h3 id="counter">Thẻ 1/12</h3><p>Trước khi lật, hãy tự nói:</p><ol><li>Khi nào dùng?</li><li>Các biến nghĩa là gì?</li><li>Bẫy thường gặp?</li></ol><div class="actions"><button class="known" id="known">Đã chắc</button><button class="again" id="again">Cần ôn lại</button><button class="neutral" id="shuffle">Trộn thẻ</button></div></aside></div></section>
+  <section class="panel" id="plan"><div class="grid" id="checklist"></div><p class="note">Tiến độ được lưu ngay trong trình duyệt của bạn.</p></section>
+  <section class="panel" id="timer"><div class="timer"><div><div class="clock" id="clock">25:00</div><div class="timer-controls"><button data-minutes="25">25 phút học</button><button data-minutes="8">8 phút bài mẫu</button><button data-minutes="90">90 phút thi thử</button><button class="primary" id="toggleTimer">Bắt đầu</button><button id="resetTimer">Đặt lại</button></div></div></div></section>
+  <section class="panel" id="mistakes"><div class="mistake"><label>Dấu hiệu nhận biết<textarea id="mistakeSignal" placeholder="Ví dụ: đề cho P và TC của DN cạnh tranh..."></textarea></label><label>Lỗi của tôi<textarea id="mistakeError" placeholder="Ví dụ: dùng AC để tìm sản lượng..."></textarea></label><label>Quy tắc đúng + ví dụ<textarea id="mistakeFix" placeholder="P = MC để tìm Q; AC dùng kết luận lãi/lỗ..."></textarea></label></div><button class="primary" id="saveMistake" style="margin-top:14px">Lưu sổ lỗi</button><span class="note" id="saved"></span></section>
+</main>
+<script>
+  const cards=[["Cân bằng thị trường","QD = QS","Giải phương trình để tìm P*, sau đó thế lại tìm Q*."],["Co giãn cầu theo giá","ED = (dQ/dP) × (P/Q)","Kết luận bằng |ED|; dấu âm thể hiện quan hệ nghịch biến."],["Ngân sách tiêu dùng","PX·X + PY·Y = I","Giao trục: I/PX và I/PY; độ dốc: -PX/PY."],["Tối ưu tiêu dùng","MUx/PX = MUy/PY","Dùng cùng phương trình ngân sách; nhớ kiểm tra nghiệm góc."],["Sản phẩm biên","MP = ΔQ/ΔL","Nếu MP > AP thì AP tăng; nếu MP \u003c AP thì AP giảm."],["Tối ưu đầu vào","MPL/PL = MPK/PK","Sản phẩm biên trên một đồng chi phí phải bằng nhau."],["Các hàm chi phí","TC = TFC + TVC; AC = AFC + AVC","MC = dTC/dQ; MC cắt AVC và AC tại điểm cực tiểu."],["Cạnh tranh hoàn hảo","P = MR = MC","Tìm Q trên nhánh MC tăng; sau đó kiểm tra P so với AVC và AC."],["Độc quyền","MR = MC → tìm Q → đọc P trên cầu","Nếu P = a - bQ thì MR = a - 2bQ."],["Lợi nhuận","π = TR - TC = P·Q - TC(Q)","Phân biệt lợi nhuận với doanh thu; kiểm tra cả chi phí cố định."],["Nêm thuế","Pc - Ps = t","Cân bằng sau thuế: QD(Pc) = QS(Ps)."],["Tổn thất vô ích","Khi vùng tổn thất là tam giác: DWL = ½ × đáy × chiều cao","Đáy thường là lượng giao dịch bị mất; chiều cao là nêm giá/chi phí."]];
+  const storeKey='openmaic-econ-review-v1';
+  let storage;
+  let savedState = {};
+  try {
+    storage = window.localStorage;
+    savedState = JSON.parse(storage.getItem(storeKey) || '{}') || {};
+  } catch {
+    storage = null;
+  }
+  const state={index:0,known:new Set(savedState.known||[]),checks:savedState.checks||{},seconds:1500,baseSeconds:1500,running:false,interval:null};
+  const $=id=>document.getElementById(id);
+  const save = () => {
+    try {
+      storage?.setItem(storeKey, JSON.stringify({
+        known: [...state.known], checks: state.checks,
+        mistakes: {signal: $('mistakeSignal').value, error: $('mistakeError').value, fix: $('mistakeFix').value}
+      }));
+    } catch { storage = null; }
+    if (!storage) document.querySelector('#plan .note').textContent = 'Tiến độ trong khung lớp học chỉ giữ khi trạm đang mở. Mở tệp Tram-on-tap.html riêng để lưu qua các buổi học.';
+  };
+  if (!storage) document.querySelector('#plan .note').textContent = 'Tiến độ trong khung lớp học chỉ giữ khi trạm đang mở. Mở tệp Tram-on-tap.html riêng để lưu qua các buổi học.';
+  function renderCard(){const c=cards[state.index];$('cardTitle').textContent=c[0];$('cardFormula').textContent=c[1];$('cardExplain').textContent=c[2];$('counter').textContent='Thẻ '+(state.index+1)+'/'+cards.length;$('card').classList.remove('revealed');$('knownCount').textContent=state.known.size+'/'+cards.length;$('progress').style.width=(state.known.size/cards.length*100)+'%'}
+  const next=()=>{state.index=(state.index+1)%cards.length;renderCard()};
+  $('card').onclick=()=> $('card').classList.toggle('revealed');
+  $('card').onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();$('card').click()}};
+  $('known').onclick=()=>{state.known.add(cards[state.index][0]);save();next()};
+  $('again').onclick=()=>{state.known.delete(cards[state.index][0]);save();next()};
+  $('shuffle').onclick=()=>{state.index=Math.floor(Math.random()*cards.length);renderCard()};
+  document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(el=>el.classList.remove('active'));btn.classList.add('active');$(btn.dataset.panel).classList.add('active')});
+  const checks=['Chương 1: giải thích chi phí cơ hội và PPF','Chương 2: giải cân bằng, co giãn, thuế','Chương 3: giải MU/P và ngân sách','Chương 4: tính MP, AC, AVC, MC','Chương 5: tìm Q*, lãi/lỗ, đóng cửa','Chương 6: tìm MR, Qm, Pm, DWL','Làm quiz trộn đạt ít nhất 8/10','Làm đề thi thử đủ thời gian','Ghi và sửa ít nhất 5 lỗi sai','Ôn lại công thức sau 1-3-7 ngày'];
+  $('checklist').innerHTML=checks.map((label,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'"><span>'+label+'<small>'+(i<6?'Tự làm ít nhất một bài không nhìn lời giải.':'Đánh dấu khi hoàn thành thật sự.')+'</small></span></label>').join('');
+  document.querySelectorAll('[data-check]').forEach(box=>{box.checked=!!state.checks[box.dataset.check];box.onchange=()=>{state.checks[box.dataset.check]=box.checked;save()}});
+  function renderClock(){const m=Math.floor(state.seconds/60),s=state.seconds%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');document.title=state.running?$('clock').textContent+' · Đang ôn':'Trạm công thức Kinh tế vi mô'}
+  document.querySelectorAll('[data-minutes]').forEach(btn=>btn.onclick=()=>{state.baseSeconds=Number(btn.dataset.minutes)*60;state.seconds=state.baseSeconds;state.running=false;clearInterval(state.interval);$('toggleTimer').textContent='Bắt đầu';renderClock()});
+  $('toggleTimer').onclick=()=>{state.running=!state.running;$('toggleTimer').textContent=state.running?'Tạm dừng':'Tiếp tục';clearInterval(state.interval);if(state.running)state.interval=setInterval(()=>{if(state.seconds>0){state.seconds--;renderClock()}else{state.running=false;clearInterval(state.interval);$('toggleTimer').textContent='Bắt đầu';alert('Hết giờ. Hãy ghi nhanh điều bạn vừa nhớ được!')}},1000)};
+  $('resetTimer').onclick=()=>{state.running=false;clearInterval(state.interval);state.seconds=state.baseSeconds;$('toggleTimer').textContent='Bắt đầu';renderClock()};
+  const mistakes=savedState.mistakes||{};$('mistakeSignal').value=mistakes.signal||'';$('mistakeError').value=mistakes.error||'';$('mistakeFix').value=mistakes.fix||'';
+  $('saveMistake').onclick=()=>{save();$('saved').textContent=storage?' Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN'):' Đang giữ trong lần mở này. Dùng tệp Tram-on-tap.html để lưu qua các buổi.';};
+  renderCard();renderClock();
+</script>
+</body>
+</html>
