@@ -69,6 +69,12 @@ h2 { font-size: clamp(1.85rem, 3.1vw, 2.75rem); margin: 0 0 12px; }
 .chapters a { text-decoration: none; display: grid; align-content: start; gap: 5px; }
 .chapters b { font-size: 1.13rem; }
 .chapters span, footer { color: var(--soft); }
+.case-grid img { width: 100%; height: auto; border-radius: 6px; margin-bottom: 4px; }
+.case-grid a { padding: 12px; }
+@media (max-width: 480px) {
+  .chapters.case-grid a { grid-template-columns: 88px minmax(0,1fr); column-gap: 12px; row-gap: 1px; align-items: center; }
+  .case-grid img { grid-row: span 3; height: 86px; object-fit: cover; margin: 0; }
+}
 .exam > p { max-width: 76ch; }
 .exam .kicker { margin-bottom: 6px; }
 footer.wrap { padding: 24px 0; border-top: 1px solid var(--rule); }
