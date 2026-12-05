@@ -16,5 +16,7 @@ document.addEventListener('keydown', event => {
   }
 });
 compact.addEventListener('change', () => showMenu(false));
-window.addEventListener('pageshow', () => showMenu(false));
+window.addEventListener('pageshow', event => {
+  if (event.persisted) showMenu(false);
+});
 showMenu(false);

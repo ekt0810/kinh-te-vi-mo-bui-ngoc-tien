@@ -57,10 +57,11 @@ test('Người mới xem bài mở đầu, tua và đọc phụ đề tiếng Vi
   const page=await openClass(t);
   await page.locator('#resume-link').click();
   const v=page.locator('#opening-video');
+  await page.locator('.opening-marks a[aria-current="time"]').waitFor();
   await page.locator('.opening-marks a').last().click();
   await page.waitForFunction(()=> {
-    const el=document.querySelector('video');
-    return !el.paused && el.currentTime>=60 && !el.seeking && el.textTracks[0].activeCues?.length;
+    const el=document.querySelector('#opening-video');
+    return el && !el.paused && el.currentTime>=60 && !el.seeking && el.textTracks[0]?.activeCues?.length;
   });
   assert.equal(await v.evaluate(el=>el.textTracks[0].language),'vi');
   assert(await v.evaluate(el=>el.duration>89 && el.duration<92));
@@ -192,6 +193,7 @@ test('Học đủ bảy ngày thì nút học tiếp dẫn sang đề luyện', 
   await page.reload();
   await page.waitForFunction(()=>document.querySelector('#resume-progress').value===7);
   await page.locator('#resume-link').click();
+  await page.getByRole('button',{name:'Chấm đề A'}).waitFor();
   assert.equal(await page.locator('#paper fieldset').count(),18);
 });
 
