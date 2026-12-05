@@ -2,6 +2,8 @@
 
 [Mở lớp trên GitHub Pages](https://ekt0810.github.io/kinh-te-vi-mo-bui-ngoc-tien/)
 
+Các video dùng giọng tiếng Việt Hoài My (`vi-VN-HoaiMyNeural`). Lời giảng, phụ đề và mốc chuyển chương được đồng bộ theo cùng bản thu. [Danh mục giọng đọc của Microsoft](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts)
+
 [Bắt đầu với Kinh tế vi mô cho người học quản trị](https://ekt0810.github.io/kinh-te-vi-mo-bui-ngoc-tien/quan-tri.html). Một video nhập môn và sáu video theo sáu PDF dẫn từ quyết định thực tế đến đồ thị, đơn vị tính và bài tự kiểm tra. Mỗi chương ghi trang PDF để đọc sâu hơn.
 
 [Đề trắc nghiệm A và B](https://ekt0810.github.io/kinh-te-vi-mo-bui-ngoc-tien/de-trac-nghiem.html) có 18 câu mỗi đề, ba câu mỗi chương, kèm giải thích và kết quả theo chương. Mục nguồn ghi rõ lịch thi VAA đã tra được và giới hạn xác minh đề cũ.

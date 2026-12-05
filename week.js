@@ -29,7 +29,7 @@ function showProgress() {
   if (day === 1 && count === 0) {
     document.querySelector('#resume-title').textContent = 'Kinh tế vi mô là gì?';
     link.href = 'huong-dan-hoc.html#mo-dau';
-    link.textContent = 'Xem video mở đầu · 1 phút 31 giây →';
+    link.textContent = 'Xem video mở đầu · 1 phút 26 giây →';
   }
 }
 

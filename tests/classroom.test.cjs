@@ -58,13 +58,20 @@ test('Người mới xem bài mở đầu, tua và đọc phụ đề tiếng Vi
   await page.locator('#resume-link').click();
   const v=page.locator('#opening-video');
   await page.locator('.opening-marks a[aria-current="time"]').waitFor();
-  await page.locator('.opening-marks a').last().click();
-  await page.waitForFunction(()=> {
+  const mark=page.locator('.opening-marks a').last();
+  const start=Number(await mark.getAttribute('data-time'));
+  await mark.click();
+  await page.waitForFunction(start=> {
     const el=document.querySelector('#opening-video');
-    return el && !el.paused && el.currentTime>=60 && !el.seeking && el.textTracks[0]?.activeCues?.length;
-  });
+    return el && !el.paused && el.currentTime>=start && el.currentTime<start+3 &&
+      !el.seeking && el.textTracks[0]?.activeCues?.length;
+  },start);
   assert.equal(await v.evaluate(el=>el.textTracks[0].language),'vi');
-  assert(await v.evaluate(el=>el.duration>89 && el.duration<92));
+  const duration=await v.evaluate(el=>el.duration);
+  assert(duration>80 && duration<95);
+  const seconds=Math.round(duration);
+  assert((await page.locator('.opening-player figcaption').innerText()).includes(
+    Math.floor(seconds/60)+' phút '+seconds%60+' giây'));
 });
 
 test('Đánh dấu ngày học rồi tải lại mở đúng buổi tiếp theo', async t => {
