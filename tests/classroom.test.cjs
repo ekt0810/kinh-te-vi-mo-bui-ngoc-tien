@@ -222,3 +222,24 @@ test('Trạm nhúng trong OpenMAIC lật thẻ và chuyển chế độ', async 
   await frame.locator('[data-minutes="8"]').click();
   assert.equal(await frame.locator('#clock').innerText(),'08:00');
 });
+
+test('Menu giữ trạng thái mở khi trang tải xong ảnh chậm', async t => {
+  const page=await openClass(t);
+  let releaseImage;
+  const gate=new Promise(resolve=>{releaseImage=resolve});
+  await page.route('**/c1-canh.jpg*',async route=>{
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto('nguon-anh.html',{waitUntil:'domcontentloaded'});
+    await page.locator('.menu-toggle').click();
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'true');
+  } finally {
+    releaseImage();
+  }
+  await page.waitForLoadState('load');
+  assert(await page.locator('#class-nav').isVisible());
+  await page.locator('#class-nav').getByRole('link',{name:'Sổ tay'}).click();
+  await page.locator('#opening-video').waitFor();
+});
