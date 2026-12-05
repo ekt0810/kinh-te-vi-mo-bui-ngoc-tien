@@ -44,6 +44,12 @@ function drawResult() {
   });
   report.append(list,node('p','Mở chương còn ít câu đúng, rồi đối chiếu lời giải dưới từng câu trước khi làm đề tiếp theo.'));
 }
+function updateProgress() {
+  const answered = form.querySelectorAll('input:checked').length;
+  document.querySelector('.paper-progress').hidden = state.graded;
+  document.querySelector('#answered-text').textContent = 'Đã trả lời ' + answered + '/' + entries.length + ' câu';
+  document.querySelector('#answered-progress').value = answered;
+}
 function draw() {
   report.className = ''; report.replaceChildren(); form.replaceChildren();
   document.querySelector('#paper-title').textContent = 'Đề '+paper+' · 18 câu';
@@ -74,10 +80,15 @@ function draw() {
   action.type=state.graded?'button':'submit';
   if (state.graded) action.addEventListener('click',()=>{state=fresh();save();draw();document.querySelector('#paper-title').scrollIntoView()});
   form.append(action);
+  updateProgress();
 }
 form.addEventListener('change',event=>{
   const input=event.target;
-  if (input.type==='radio' && !state.graded) {state.answers[Number(input.name.slice(1))]=Number(input.value);save();}
+  if (input.type==='radio' && !state.graded) {
+    state.answers[Number(input.name.slice(1))]=Number(input.value);
+    save();
+    updateProgress();
+  }
 });
 form.addEventListener('submit',event=>{
   event.preventDefault();

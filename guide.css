@@ -36,6 +36,7 @@
   align-items: start;
 }
 .guide-welcome { grid-area: welcome; }
+.guide-opening { padding: clamp(15px,2.8vw,34px); border: 1px solid var(--rule); border-radius: 16px; background: white; box-shadow: var(--shadow); }
 .guide-welcome h1 { font-size: clamp(2.45rem, 4.3vw, 3.8rem); margin: .22em 0; text-wrap: balance; }
 .guide-welcome p:last-child { color: var(--soft); margin: 0; max-width: 44ch; }
 .opening-player {
@@ -53,6 +54,8 @@
 .opening-marks time { font-variant-numeric: tabular-nums; color: var(--soft); font-size: .86rem; }
 .opening-marks a:hover, .opening-marks a[aria-current="time"] { background: #e4eee3; color: var(--ink); }
 .opening-marks a[aria-current="time"] { box-shadow: inset 3px 0 #33705c; }
+.opening-marks time { display: inline-block; padding: 1px 7px; background: #edf3ef; border-radius: 5px; }
+.workbook section[id^="ngay-"] { padding: clamp(16px, 3vw, 30px); margin: 18px 0; border: 1px solid var(--rule); border-radius: 12px; background: white; }
 .opening-transcript { border-bottom: 1px solid var(--rule); padding: 0 0 14px; }
 .opening-transcript strong { display: block; }
 .recall { margin: 24px 0 14px; padding: 18px clamp(15px, 3vw, 27px); border-left: 4px solid #618570; background: #e9f0e6; }

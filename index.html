@@ -5,25 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123c35">
   <title>Kinh tế vi mô cho Bùi Ngọc Tiên</title>
-  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="study.css?v=lop2">
+<script defer src="navigation.js"></script>
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
-  <header><div class="wrap top"><a href="./" class="brand">Kinh tế vi mô</a><nav aria-label="Điều hướng lớp học"><a href="quan-tri.html">Video</a><a href="#lo-trinh">Lịch học</a><a href="#chuong">Chương</a><a href="Tram-on-tap.html">Thẻ ôn tập</a><a href="de-trac-nghiem.html">Luyện thi</a></nav></div></header>
+  <header class="site-header"><div class="wrap top">
+    <a class="brand" href="./">Kinh tế vi mô</a>
+    <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="class-nav">Menu</button>
+    <nav id="class-nav" aria-label="Điều hướng lớp học"><a href="./" aria-current="page">Tổng quan</a><a href="huong-dan-hoc.html">Sổ tay</a><a href="quan-tri.html">Bài giảng</a><a href="Tram-on-tap.html">Thẻ ôn tập</a><a href="de-trac-nghiem.html">Luyện thi</a></nav>
+  </div></header>
   <main class="wrap" id="noi-dung">
-    <section class="intro"><div><p class="kicker">Sổ ôn thi của Bùi Ngọc Tiên</p>
+    <section class="intro"><div class="course-cover"><div class="cover-copy"><p class="kicker">Lớp học của Bùi Ngọc Tiên</p>
       <h1>Kinh tế vi mô</h1>
-      <p>Vì sao cửa hàng đông khách vẫn có thể lỗ? Kinh tế vi mô giúp Tiên hiểu khách mua gì, phân ca thế nào và khi nào nên bán thêm. Mục tiêu ôn tuần này là <strong>6/10</strong>.</p>
+      <p>Vì sao cửa hàng đông khách vẫn có thể lỗ? Học cách người mua lựa chọn và người quản lý quyết định bán thêm hay dừng lại.</p>
+      <p class="course-facts"><span>6 chương</span><span>7 ngày ôn</span><span>Mục tiêu <strong>6/10</strong></span></p>
       <div class="intro-links"><a href="#lo-trinh">Học theo lộ trình 7 ngày</a><a href="quan-tri.html#nhap-mon">Xem ví dụ quản trị</a></div></div>
+      <img class="cover-photo" src="media/quan-tri/c2-canh.jpg?anh=chup1" width="480" height="286" alt="Người bán rau tại chợ nổi Cần Thơ"></div>
       <aside class="resume" aria-labelledby="resume-title">
-        <div class="resume-meta"><span id="resume-label">Buổi học tiếp theo</span><span id="resume-count">0/7 ngày</span></div>
+        <div class="resume-info"><div class="resume-meta"><span id="resume-label">Buổi học tiếp theo</span><span id="resume-count">0/7 ngày</span></div>
         <h2 id="resume-title">Kinh tế vi mô là gì?</h2>
-        <progress id="resume-progress" value="0" max="7" aria-label="Số ngày đã hoàn thành">0/7</progress>
+        <progress id="resume-progress" value="0" max="7" aria-label="Số ngày đã hoàn thành">0/7</progress></div>
         <a class="button" id="resume-link" href="huong-dan-hoc.html#mo-dau">Xem video mở đầu · 1 phút 31 giây →</a>
       </aside>
     </section>
-    <section id="chuong"><h2>Sáu chương, sáu quyết định quản trị</h2>
-      <p class="section-note">Sau <a href="quan-tri.html#nhap-mon">video nhập môn</a>, Tiên có thể chọn từng chương bên dưới. Khi muốn ôn liền mạch từ phân bổ nguồn lực đến định giá, mở <a href="tong-on.html">video tổng ôn sáu chương qua một ca quản lý</a>.</p>
+    <section id="chuong"><div class="chapter-heading"><h2>Sáu chương, sáu quyết định quản trị</h2><a href="tong-on.html">Xem video tổng ôn →</a></div>
+      <p class="section-note">Sau <a href="quan-tri.html#nhap-mon">video nhập môn</a>, Tiên có thể chọn từng chương bên dưới.</p>
       <div class="chapters case-grid">
         <a href="quan-tri.html#c1"><img loading="lazy" width="480" height="286" src="media/quan-tri/c1-canh.jpg?anh=chup1" alt="Nhân viên chuẩn bị kiện hàng tại kho Sharpe ở California"><small>Chương 1</small><b>Tổng quan về kinh tế vi mô</b><span>Chia một ca làm cho hai việc</span></a>
         <a href="quan-tri.html#c2"><img loading="lazy" width="480" height="286" src="media/quan-tri/c2-canh.jpg?anh=chup1" alt="Người bán rau trên thuyền ở chợ nổi Cần Thơ"><small>Chương 2</small><b>Lý thuyết cung và cầu</b><span>Tại sao kho vẫn còn hàng?</span></a>

@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Hai đề luyện Kinh tế vi mô · Lớp của Tiên</title>
-  <link rel="stylesheet" href="study.css"><link rel="stylesheet" href="quan-tri.css"></head>
-<body><header><div class="wrap top"><a class="brand" href="./">Kinh tế vi mô</a><nav aria-label="Lớp học"><a href="quan-tri.html">Học từ bản chất</a><a href="./#lo-trinh">Lịch học</a></nav></div></header>
-<main class="casebook"><p class="kicker">Ôn thi kết thúc học phần</p><h1>Hai đề trắc nghiệm sáu chương</h1>
+  <link rel="stylesheet" href="study.css?v=lop2"><link rel="stylesheet" href="quan-tri.css?v=lop2"><script defer src="navigation.js"></script>
+</head>
+<body><a class="skip" href="#noi-dung">Đến nội dung chính</a>
+<header class="site-header"><div class="wrap top">
+    <a class="brand" href="./">Kinh tế vi mô</a>
+    <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="class-nav">Menu</button>
+    <nav id="class-nav" aria-label="Điều hướng lớp học"><a href="./">Tổng quan</a><a href="huong-dan-hoc.html">Sổ tay</a><a href="quan-tri.html">Bài giảng</a><a href="Tram-on-tap.html">Thẻ ôn tập</a><a href="de-trac-nghiem.html" aria-current="page">Luyện thi</a></nav>
+  </div></header>
+<main id="noi-dung" class="casebook"><p class="kicker">Ôn thi kết thúc học phần</p><h1>Hai đề trắc nghiệm sáu chương</h1>
   <p>Ngày 6 làm đề A trong khoảng 30 phút. Mỗi câu có một đáp án đúng, cùng trọng số. Khi chấm xong, chọn hai câu sai để sửa trên giấy. Ngày 7 thử đề B với câu và số liệu mới. Đạt 11/18 câu tương đương 6,11/10 ở mỗi đề luyện.</p>
   <details class="refs" id="nguon"><summary>Nguồn VAA và cách xây dựng đề luyện</summary>
     <p>Lịch thi học kỳ I năm 2024–2025 của Học viện Hàng không Việt Nam xếp các lớp 24ĐHQT04, 24ĐHQT05 và 24ĐHQT07 thi Kinh tế vi mô bằng trắc nghiệm online ngày 03/01/2025. Thông tin này áp dụng cho kỳ thi ghi trong lịch. <a href="https://media.vau.edu.vn/Media/2_SVVAA/FolderFunc/202411/Documents/lich-thi-trinh-do-dh-cd-chinh-quy-hoc-ky-i-2024-2025-cap-nhat-den-ngay-07-11-24-20241112090551-e.pdf#page=17">Xem trang PDF 17, dòng 728–730</a>.</p>
@@ -11,6 +17,8 @@
     <p>Đề A và B do lớp học tự biên soạn dựa trên sáu PDF của Tiên. Mỗi chương có ba câu về khái niệm, đọc dữ kiện hoặc ra quyết định. Số câu, thời gian luyện và cách chia điểm do lớp học chọn. Hãy đối chiếu thông báo lớp mình để biết thể thức kỳ thi sắp tới.</p>
   </details>
   <nav aria-label="Chọn đề" class="exam-links"><a href="#A">Đề A · Luyện lần đầu</a><a href="#B">Đề B · Kiểm tra lại</a></nav>
-  <h2 id="paper-title">Đề A</h2><div id="report"></div><form id="paper"></form>
+  <h2 id="paper-title">Đề A</h2>
+  <div class="paper-progress" hidden><span id="answered-text"></span><progress id="answered-progress" aria-labelledby="answered-text" value="0" max="18"></progress></div>
+  <div id="report"></div><form id="paper"></form>
   <noscript>Bật JavaScript để chọn đáp án và nhận điểm. <a href="quan-tri.html">Học lại sáu chương</a>.</noscript>
-</main><script type="module" src="trac-nghiem.js"></script></body></html>
+</main><script type="module" src="trac-nghiem.js?v=lop2"></script></body></html>

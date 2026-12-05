@@ -1,0 +1,10 @@
+{
+  "name": "kinh-te-vi-mo-bui-ngoc-tien",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/classroom.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}

@@ -17,3 +17,15 @@ Sáu chương ôn tập có bài chẩn đoán, ví dụ, đồ thị, thẻ cô
 Trang chạy trong trình duyệt. Câu trả lời và điểm tự chấm được lưu trên thiết bị đang học khi trình duyệt cho phép.
 
 Lớp tương tác sử dụng trình phát ngoại tuyến của [OpenMAIC](https://github.com/THU-MAIC/OpenMAIC). Giấy phép của dự án có trong `LICENSE-OpenMAIC`. Tệp `economics-final-review.maic.zip` có thể nhập vào OpenMAIC.
+
+## Chạy kiểm thử giao diện
+
+Bộ kiểm thử dùng Playwright để mở lớp trong trình duyệt và tạo một phiên học riêng cho từng ca. Từ thư mục repo, chạy các lệnh sau với Node.js 22 trở lên.
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Mặc định bộ kiểm thử mở bản GitHub Pages. Để kiểm tra bản đang sửa, đặt biến môi trường `CLASSROOM_URL` thành địa chỉ máy chủ cục bộ có dấu `/` cuối. Có thể đặt `BROWSER_CHANNEL=msedge` để dùng Microsoft Edge đã cài trên máy.

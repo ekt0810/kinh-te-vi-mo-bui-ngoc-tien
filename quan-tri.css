@@ -20,3 +20,29 @@
 .mcq-explain { padding: 9px 12px; border-left: 3px solid #427466; background: #edf4ed; }
 .casebook .pick { align-items: flex-start; }
 .casebook .pick input { flex: none; margin-top: .5em; }
+#lessons { width: min(1120px, calc(100% - 32px)); }
+.lesson-layout { display: grid; grid-template-columns: minmax(165px, 210px) minmax(0,1fr); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: 25px; }
+.lesson-layout .unit-nav { display: grid; position: sticky; top: 16px; margin: 0; padding: 8px; border-radius: 12px; border: 1px solid var(--rule); background: white; gap: 3px; }
+.unit-nav a { border: 0; padding: 10px 14px; }
+.unit-nav a:not([aria-current]):hover { background: #edf3ed; }
+.unit-reader { min-width: 0; }
+.unit { background: white; border: 1px solid var(--rule); border-radius: 14px; padding: clamp(15px, 3vw, 28px); box-shadow: var(--shadow); }
+.unit h2 { text-wrap: balance; }
+.casebook .sheet { margin: 0 0 24px; padding: 14px 18px 17px; }
+.casebook .sheet legend { float: left; width: 100%; max-width: 100%; padding: 0 5px 8px; margin-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.casebook .sheet legend + .pick { clear: both; }
+.casebook .pick { margin-block: 4px; padding: 8px 12px; border: 1px solid transparent; border-radius: 7px; }
+.casebook .pick:has(input:checked) { border-color: #7d9d87; background: #e9f2e9; }
+.casebook .pick:has(input:enabled):hover { background: #f0f5ef; }
+.practice-score ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 6px; }
+.practice-score li a { display: block; background: white; padding: 8px 11px; border: 1px solid var(--rule); border-radius: 7px; }
+.paper-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 15px; margin-bottom: 20px; background: #e7efe7; border-radius: 9px; }
+.paper-progress[hidden] { display: none; }
+.paper-progress span { font-weight: 650; font-variant-numeric: tabular-nums; }
+.paper-progress progress { accent-color: var(--forest); flex: 1; min-width: 85px; max-width: 230px; height: 9px; }
+@media (max-width: 740px) {
+  .lesson-layout { display: block; }
+  .lesson-layout .unit-nav { position: static; grid-template-columns: repeat(auto-fit, minmax(118px,1fr)); margin-bottom: 14px; }
+  .unit-nav a { padding: 8px 10px; }
+  .casebook .sheet { padding-inline: 11px; }
+}
