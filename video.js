@@ -3,7 +3,13 @@ const player = document.querySelector('#lesson-video');
 const choices = [...section.querySelectorAll('[data-clip]')];
 const practice = document.querySelector('#clip-practice');
 const file = document.querySelector('#clip-file');
+const note = document.querySelector('#clip-note');
 let active = choices[0];
+
+player.addEventListener('ended', () => {
+  if (player.ended) note.textContent = active.dataset.note;
+});
+player.addEventListener('play', () => { note.textContent = ''; });
 
 for (const choice of choices) {
   choice.href = '#video-' + choice.dataset.clip;
@@ -17,6 +23,7 @@ function applySelection() {
   const choice = choices.find(item => item.hash === location.hash);
   if (!choice) return;
   if (choice !== active) {
+    note.textContent = '';
     const base = 'media/' + choice.dataset.clip;
     const captionsOn = player.textTracks[0]?.mode !== 'disabled';
     player.pause();

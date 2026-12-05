@@ -27,6 +27,47 @@ const surfaces = [
   ['Video tổng ôn','tong-on.html'], ['Thẻ ôn tập','Tram-on-tap.html'],
   ['Đề trắc nghiệm','de-trac-nghiem.html'], ['Nguồn ảnh','nguon-anh.html']
 ];
+
+test('Mỗi bài có lời động viên riêng và lời chúc thi ở cuối tuần', async t => {
+  const page=await openClass(t,'quan-tri.html');
+  const units=page.locator('section.unit');
+  const chapterNotes=await units.locator('.lesson-note').allTextContents();
+  assert.equal(chapterNotes.length,7);
+  assert.equal(new Set(chapterNotes).size,7);
+  await page.locator('.unit-nav a[href="#c6"]').click();
+  await page.locator('#c6 .lesson-note').waitFor({state:'visible'});
+  await page.goto('huong-dan-hoc.html#loi-chuc');
+  assert.equal(await page.locator('section[id^="ngay-"] .lesson-note').count(),7);
+  const wish=await page.locator('#loi-chuc').innerText();
+  assert.match(wish,/chúc bạn thi tốt/i);
+  assert.match(wish,/vết thương ở chân bạn mau lành/i);
+  await page.goto('./#hoan-thanh-1');
+  const dailyNote=page.locator('#hoan-thanh-1 + .lesson-note');
+  assert.equal(await dailyNote.isVisible(),false);
+  await page.locator('#hoan-thanh-1 input').check();
+  await dailyNote.waitFor({state:'visible'});
+  await page.reload();
+  await dailyNote.waitFor({state:'visible'});
+});
+
+test('Lời nhắn khi hết video bổ trợ đổi theo bài đang phát', async t => {
+  const page=await openClass(t,'./#video-can-bang');
+  const player=page.locator('#lesson-video');
+  const note=page.locator('#clip-note');
+  const clips=page.locator('.playlist [data-clip]');
+  const seen=new Set();
+  for (const clip of await clips.all()) {
+    await clip.click();
+    await page.waitForFunction(slug => document.querySelector('#lesson-video').src.includes('/'+slug+'.mp4'),await clip.getAttribute('data-clip'));
+    assert.equal(await note.textContent(),'');
+    await player.evaluate(async el => { el.muted=true; await el.play(); el.currentTime=el.duration-.2; });
+    await page.waitForFunction(()=>document.querySelector('#clip-note').textContent.length>0);
+    const message=await note.textContent();
+    assert.equal(message,await clip.getAttribute('data-note'));
+    seen.add(message);
+  }
+  assert.equal(seen.size,5);
+});
 for (const [title, path] of surfaces) {
   test(title+' hiển thị ở bốn kích thước, điều hướng được bằng bàn phím', async t => {
     const page=await openClass(t,path);

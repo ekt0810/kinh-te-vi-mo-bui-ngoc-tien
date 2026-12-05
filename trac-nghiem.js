@@ -43,6 +43,9 @@ function drawResult() {
     item.append(link);list.append(item);
   });
   report.append(list,node('p','Mở chương còn ít câu đúng, rồi đối chiếu lời giải dưới từng câu trước khi làm đề tiếp theo.'));
+  report.append(node('p', paper === 'A'
+    ? 'Tiên đã ngồi làm trọn một đề rồi. Giờ chọn một câu còn lấn cấn để gỡ trước nhé. Mình cổ vũ bạn!'
+    : 'Chúc Tiên thi tốt nhé! Gặp câu quen, cứ tin vào những bước bạn đã tự tay làm trong tuần qua.', 'lesson-note'));
 }
 function updateProgress() {
   const answered = form.querySelectorAll('input:checked').length;

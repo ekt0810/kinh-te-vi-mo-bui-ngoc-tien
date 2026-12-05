@@ -164,5 +164,12 @@ section, [id^="tu-luyen"], .day-check { scroll-margin-top: 16px; }
 .solution { background: var(--paper); padding: 8px 12px; border-left: 3px solid #92a89b; }
 .solution p { margin: 8px 0; }
 .day-check { display: flex; gap: 8px; align-items: baseline; padding: 7px 0; font-weight: 600; }
+.lesson-note:not(:empty) {
+  max-width: 70ch; margin: 18px 0; padding: 12px 16px;
+  border-inline-start: 3px solid #b78c48; border-radius: 0 7px 7px 0;
+  background: #faf3e2; color: #3c4434; line-height: 1.65;
+}
+#clip-note { margin: 0; }
+.day-check:not(:has(input:checked)) + .lesson-note { display: none; }
 @media (max-width: 760px) { .method ol { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 480px) { .method ol { grid-template-columns: 1fr; gap: 10px; } }

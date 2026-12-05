@@ -89,6 +89,7 @@ function render(){
   host.append(element('h3','Trắc nghiệm · 2 điểm'),...questions.map(choiceCard),
     element('h3','Tự luận · 8 điểm'),...problems.map(writtenCard));
   if(isReview()){
+    host.append(element('p','Tiên đã thử sức với cả trắc nghiệm lẫn tự luận rồi. Chúc bạn thi tốt, bình tĩnh viết từng bước như lúc ôn nhé!', 'lesson-note'));
     host.append(button('Làm lại đề từ đầu',()=>{if(confirm('Bắt đầu lượt mới và xóa câu trả lời của lượt này?')){begin();host.scrollIntoView();}},'secondary'));
   } else {
     host.append(button('Nộp bài và mở hướng dẫn tự chấm',()=>{
