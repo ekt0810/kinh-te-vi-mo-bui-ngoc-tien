@@ -187,7 +187,7 @@ test('Menu vẫn có các liên kết học khi JavaScript bị tắt', async t 
   const nav=page.getByRole('navigation',{name:'Điều hướng lớp học'});
   assert(await nav.isVisible());
   await nav.getByRole('link',{name:'Sổ tay'}).click();
-  assert(await page.locator('.opening-transcript summary').isVisible());
+  await page.locator('.opening-transcript summary').waitFor({state:'visible'});
 });
 
 test('Học đủ bảy ngày thì nút học tiếp dẫn sang đề luyện', async t => {
