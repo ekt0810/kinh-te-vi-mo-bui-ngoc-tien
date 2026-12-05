@@ -27,9 +27,9 @@ function showProgress() {
   link.href = next ? 'huong-dan-hoc.html#ngay-' + day : 'de-trac-nghiem.html';
   link.textContent = next ? (count ? 'Học tiếp ngày ' : 'Bắt đầu ngày ') + day + ' →' : 'Xem lại đề thi thử →';
   if (day === 1 && count === 0) {
-    document.querySelector('#resume-title').textContent = 'Vì sao người quản lý học vi mô?';
-    link.href = 'quan-tri.html#nhap-mon';
-    link.textContent = 'Xem bài nhập môn →';
+    document.querySelector('#resume-title').textContent = 'Kinh tế vi mô là gì?';
+    link.href = 'huong-dan-hoc.html#mo-dau';
+    link.textContent = 'Xem video mở đầu · 1 phút 31 giây →';
   }
 }
 

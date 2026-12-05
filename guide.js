@@ -93,3 +93,26 @@ function addPractice(container, exercise) {
 for (const container of document.querySelectorAll('[data-practice]')) {
   addPractice(container, exercises[container.dataset.practice]);
 }
+
+const openingVideo = document.querySelector('#opening-video');
+const openingMarks = [...document.querySelectorAll('.opening-marks [data-time]')];
+function highlightSection() {
+  const active = openingMarks.filter(link => Number(link.dataset.time) <= openingVideo.currentTime + .02).at(-1);
+  for (const link of openingMarks) {
+    if (link === active) link.setAttribute('aria-current', 'time');
+    else link.removeAttribute('aria-current');
+  }
+}
+for (const link of openingMarks) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openingVideo.currentTime = Number(link.dataset.time);
+    openingVideo.play().catch(() => openingVideo.focus());
+  });
+}
+if (openingVideo) {
+  openingVideo.addEventListener('timeupdate', highlightSection);
+  openingVideo.addEventListener('seeked', highlightSection);
+  highlightSection();
+}
